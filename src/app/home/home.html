@@ -1,0 +1,9 @@
+<p>Home</p>
+
+@if (isAdmin$ | async) {
+<a routerLink="/usuarios">
+  <button class="btn btn-primary w-100 py-2 my-2">Ir a usuarios</button>
+</a>
+
+}
+<button (click)="logout()" class="btn btn-secondary w-100 py-2 my-2">Deslogearse</button>

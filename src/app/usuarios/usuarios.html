@@ -1,0 +1,58 @@
+<div class="container mt-4">
+  <h2>Usuarios</h2>
+  <p>Lista de usuarios registrados en el sistema.</p>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th scope="col">Id</th>
+        <th scope="col">Nombre</th>
+        <th scope="col">Edad</th>
+        <th scope="col">Apellido</th>
+        <th scope="col">Email</th>
+        <th scope="col">Obra social</th>
+        <th scope="col">DnI</th>
+        <th scope="col">Rol</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for(user of usuarios; track user.id){
+      <tr>
+        <td>{{ user.id }}</td>
+        <td>{{ user.nombre }}</td>
+        <td>{{ user.edad }}</td>
+        <td>{{ user.apellido }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.obrasocial }}</td>
+        <td>{{ user.dni }}</td>
+        <td>{{ user.rol }}</td>
+        @if (user.rol =="especialista") { @if(user.activo == true) {
+        <button (click)="desactivarEspecialista(user.id)" type="button" class="btn btn-primary">
+          Desactivar
+        </button>
+
+        } @else {
+        <button (click)="activarEspecialista(user.id)" class="btn btn-primary">Activar</button>
+
+        } }
+      </tr>
+      }
+    </tbody>
+  </table>
+  <button class="btn btn-primary" (click)="open()">Administrador</button>
+  @if (isOpen) {
+  <div class="modal fade show" tabindex="-1" style="display: block; background: rgba(0, 0, 0, 0.5)">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Registrar Administrador</h5>
+          <button type="button" class="btn-close" (click)="close()"></button>
+        </div>
+        <div class="modal-body">
+          <app-registroadministrador [submit]="close"></app-registroadministrador>
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+</div>

@@ -1,0 +1,35 @@
+<form [formGroup]="formularioadministrador" (submit)="registraradministrador()">
+  <div class="form-floating">
+    <input class="form-control" id="nombre" formControlName="nombre" />
+    <label for="floatingInput">Nombre</label>
+  </div>
+  <div class="form-floating my-2">
+    <input class="form-control" id="apeliido" formControlName="apellido" />
+    <label for="floatingInput">Apellido</label>
+  </div>
+  <div class="form-floating my-2">
+    <input type="number" class="form-control" id="edad" formControlName="edad" />
+    <label for="floatingInput">Edad</label>
+  </div>
+
+  <div class="form-floating my-2">
+    <input type="number" class="form-control" id="dni" formControlName="dni" />
+    <label for="floatingInput">Dni</label>
+  </div>
+
+  <div class="form-floating my-2">
+    <input class="form-control" id="obraSocial" formControlName="obraSocial" />
+    <label for="floatingInput">Obra Social</label>
+  </div>
+
+  <div class="form-floating my-2">
+    <input class="form-control" id="email" formControlName="email" />
+    <label for="floatingInput">Email</label>
+  </div>
+  <div class="form-floating my-2">
+    <input class="form-control" id="contraseña" formControlName="contraseña" />
+    <label for="floatingInput">Contraseña</label>
+  </div>
+  <app-form-imagen (imagenSeleccionada)="manejarImagen($event)"></app-form-imagen>
+  <button class="btn btn-primary my-2" type="submit">Registrar</button>
+</form>

@@ -1,0 +1,13 @@
+<form [formGroup]="imageForm" class="card p-4 shadow-sm">
+  <div class="mb-3">
+    <label class="form-label">Seleccionar Imagen</label>
+    <input type="file" class="form-control" accept="image/*" (change)="onFileSelected($event)" />
+  </div>
+
+  @if(previewUrl) {
+  <div class="text-center">
+    <p class="fw-bold">Vista previa:</p>
+    <img [src]="previewUrl" class="img-thumbnail" style="max-width: 200px" />
+  </div>
+  }
+</form>
